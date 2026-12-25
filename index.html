@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#35222b">
+<meta name="description" content="عدّي الشارع — مصر والخليج! Arabia Hop: Street Dash">
+<title>عدّي الشارع — مصر والخليج!</title>
+<meta name="claude:search" content="3D endless road-and-water hopping arcade game in Arabic and English. Tap or swipe to hop a cartoon animal across traffic, trains and rivers in Egypt, Saudi Arabia, UAE, Qatar and Kuwait, collecting coins to unlock heroes and times of day.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc21f" stroke="#35222b" stroke-width="2"/><path d="M12 5.8l1.7 3.9 4.3.4-3.2 2.8 1 4.2-3.8-2.2-3.8 2.2 1-4.2L6 10.1l4.3-.4z" fill="#fff0b8" stroke="#b97a0c" stroke-width="1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6c0-.9 1-1.5 1.8-1l11 7.3c.7.5.7 1.6 0 2.1l-11 7.4c-.8.5-1.8 0-1.8-1z" fill="currentColor"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.2 2h3.6l.6 2.7 1.7.7 2.3-1.5 2.6 2.6-1.5 2.3.7 1.7 2.7.6v3.6l-2.7.6-.7 1.7 1.5 2.3-2.6 2.6-2.3-1.5-1.7.7-.6 2.7h-3.6l-.6-2.7-1.7-.7-2.3 1.5L3 19.1l1.500-2.3-.7-1.7L1.100 14.700v-3.600l2.700-.6.7-1.700L3 6.500l2.600-2.600 2.300 1.500 1.700-.7zM12 8.600a3.400 3.400 0 100 6.800 3.400 3.400 0 000-6.800z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9.500v5h3.500L12 19V5L6.500 9.500z" fill="currentColor"/><path d="M15 8.500a5 5 0 010 7M17.500 6a8.500 8.500 0 010 12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9.500v5h3.500L12 19V5L6.500 9.500z" fill="currentColor"/><path d="M15.500 9.500l5.500 5.500M21 9.500L15.500 15" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3L2.500 11h2.700v9h5v-5.500h3.600V20h5v-9h2.700z" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0110 0v2h1.500v11h-13V10zm2.500 0h5V8a2.500 2.500 0 00-5 0z" fill="currentColor"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="3.500" fill="currentColor"/><path d="M10 8.500v7l6-3.500z" fill="#fff"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.800" fill="currentColor"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M6.500 15a5.500 5.500 0 0111 0z" fill="currentColor"/><path d="M2 18.500h20M12 4v2.500M4 8l1.800 1.600M20 8l-1.800 1.600" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3h10v2h4c0 5-2 7.500-5 8-.700 1.500-1.700 2.400-3 2.700V18h3.500v3h-9v-3H11v-2.300c-1.300-.3-2.300-1.200-3-2.700-3-.5-5-3-5-8h4zm-1.800 4c.2 1.900.9 3.100 2 3.600C7 9.500 7 8.300 7 7zm13.600 0H17c0 1.300 0 2.500-.2 3.600 1.100-.5 1.800-1.700 2-3.600z" fill="currentColor"/></symbol>
+  <symbol id="i-heroes" viewBox="0 0 24 24"><path d="M4 3l4 3.200a9 9 0 018 0L20 3l.6 9.500a8.600 8.600 0 01-17.200 0z" fill="currentColor"/><path d="M8.700 11v2.200M15.300 11v2.200M10.300 16.200c1 .9 2.400.9 3.400 0" stroke="#fff5df" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="frame">
+  <canvas id="game" aria-label="Arabia Hop"></canvas>
+  <div id="veil" class="on boot"></div>
+
+  <!-- In-game HUD -->
+  <div id="hud" hidden>
+    <button class="ib" id="btn-pause" data-aria="pause"><svg><use href="#i-pause"/></svg></button>
+    <div id="hud-score"><b id="score">0</b><span id="hud-best"></span></div>
+    <div class="coins"><svg><use href="#i-coin"/></svg><b class="coin-count">0</b></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="hint" hidden><span data-t="hint1"></span><small data-t="hint2"></small></div>
+
+  <!-- Home -->
+  <section id="home" class="screen">
+    <header class="topbar">
+      <div class="coins"><svg><use href="#i-coin"/></svg><b class="coin-count">0</b></div>
+      <div class="grow"></div>
+      <button class="ib txt" id="btn-lang" data-aria="language">EN</button>
+      <button class="ib" id="btn-mute" data-aria="sound"><svg><use id="mute-use" href="#i-sound"/></svg></button>
+      <button class="ib" id="btn-settings" data-aria="settings"><svg><use href="#i-gear"/></svg></button>
+    </header>
+    <h1 id="logo"><span id="logo-a"></span><span id="logo-b"></span></h1>
+    <div class="grow"></div>
+    <div id="world">
+      <button class="nav prev" id="w-prev" data-aria="prev"><svg><use href="#i-next"/></svg></button>
+      <div id="w-card"><b id="w-name"></b><span id="w-sub"></span><em><svg><use href="#i-cup"/></svg><i id="w-best">0</i></em></div>
+      <button class="nav next" id="w-next" data-aria="next"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div id="dots" aria-hidden="true"></div>
+    <div id="times" role="group"></div>
+    <div class="playrow">
+      <button id="btn-shop" class="big alt"><svg><use href="#i-heroes"/></svg><span data-t="shop"></span></button>
+      <button id="btn-play" class="big"><svg><use href="#i-play"/></svg><span data-t="play"></span></button>
+    </div>
+    <p id="overall"></p>
+  </section>
+
+  <!-- Character shop -->
+  <section id="shop" class="screen modal" hidden>
+    <div class="sheet tall">
+      <div class="sheet-head"><h2 data-t="shopTitle"></h2><div class="coins"><svg><use href="#i-coin"/></svg><b class="coin-count">0</b></div><button class="ib close" data-close="shop" data-aria="close"><svg><use href="#i-close"/></svg></button></div>
+      <div id="shop-grid"></div>
+    </div>
+  </section>
+
+  <!-- Time-of-day unlock -->
+  <section id="unlock" class="screen modal low" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="unlock-title"></h2><button class="ib close" data-close="unlock" data-aria="close"><svg><use href="#i-close"/></svg></button></div>
+      <button class="big" id="unlock-buy"></button>
+      <button class="big ad" id="unlock-ad"></button>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="screen modal" hidden>
+    <div class="sheet">
+      <h2 data-t="paused"></h2>
+      <button class="big" id="btn-resume"><svg><use href="#i-play"/></svg><span data-t="resume"></span></button>
+      <button class="big alt" id="btn-quit"><svg><use href="#i-home"/></svg><span data-t="home"></span></button>
+      <button class="link" id="btn-pause-mute"></button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="over" class="screen modal" hidden>
+    <div class="sheet">
+      <p id="over-why"></p>
+      <div id="over-score"></div>
+      <p id="over-best"></p>
+      <div class="over-coins"><svg><use href="#i-coin"/></svg><b id="over-coins">0</b><button id="btn-double" class="mini ad"><svg><use href="#i-ad"/></svg><span data-t="double"></span></button></div>
+      <button class="big ad" id="btn-revive"><svg><use href="#i-ad"/></svg><span data-t="revive"></span></button>
+      <button class="big" id="btn-again"><svg><use href="#i-play"/></svg><span data-t="again"></span></button>
+      <button class="link" id="btn-over-home" data-t="home"></button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen modal" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h2 data-t="settings"></h2><button class="ib close" data-close="settings" data-aria="close"><svg><use href="#i-close"/></svg></button></div>
+      <button class="row" id="set-sound"><span data-t="sound"></span><b id="set-sound-v"></b></button>
+      <button class="row" id="set-lang"><span data-t="language"></span><b id="set-lang-v"></b></button>
+      <a class="row" id="set-privacy" href="privacy.html" target="_blank" rel="noopener"><span data-t="privacy"></span></a>
+      <p class="fine" data-t="offline"></p>
+    </div>
+  </section>
+
+  <!-- Browser stand-in for a rewarded ad (never shown in the Android app) -->
+  <div id="ad-sim" hidden><div><b data-t="adTest"></b><div class="track"><i id="ad-sim-bar"></i></div><button class="link" id="ad-sim-skip" data-t="adSkip"></button></div></div>
+</div>
+
+<script src="audio.js"></script>
+<script src="ads.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
